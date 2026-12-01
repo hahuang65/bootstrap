@@ -47,6 +47,7 @@ plex-desktop
 podman
 podman-compose
 podman-docker
+polkit-gnome
 proton-vpn-gtk-app
 pv
 qt5-wayland
