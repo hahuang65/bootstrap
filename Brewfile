@@ -232,3 +232,5 @@ cask "claude-code@latest"
 cask "ladybird"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Bluetooth fingerprint authentication for screen unlock, sudo and PAM
+cask "immurok/tap/immurok"
