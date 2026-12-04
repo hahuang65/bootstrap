@@ -234,3 +234,5 @@ cask "ladybird"
 brew "tree"
 # Bluetooth fingerprint authentication for screen unlock, sudo and PAM
 cask "immurok/tap/immurok"
+# Render Markdown in the terminal the way a browser shows it
+brew "qu8n/tap/mddog"
