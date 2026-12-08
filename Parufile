@@ -34,7 +34,6 @@ herdr-bin
 httpie
 less
 luciole
-ly
 mddog-bin
 mise
 mpv
@@ -51,7 +50,6 @@ plex-desktop
 podman
 podman-compose
 podman-docker
-polkit-gnome
 proton-vpn-gtk-app
 pv
 qt5-wayland
@@ -61,10 +59,6 @@ rsync
 senpai
 slack-desktop
 steam
-sway
-swaybg
-swayidle
-swaylock
 syncthing
 tailscale
 thunderbird
@@ -72,7 +66,6 @@ tree-sitter-cli
 uutils-coreutils
 wezterm-nightly-bin
 wget
-wiremix
 wmenu
 wofi
 wowup-cf-beta-bin
