@@ -94,7 +94,8 @@ function sync_paru {
   while IFS= read -r pkg; do
     local found=false
     for desired in "${all_desired[@]}"; do
-      if [ "$pkg" = "$desired" ]; then
+      # Repository selectors apply to installation, not installed package names.
+      if [ "$pkg" = "${desired#*/}" ]; then
         found=true
         break
       fi

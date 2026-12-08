@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+printf '%s\n' "$*" >>"$PARU_LOG"
+
+case "$1" in
+-Qg)
+  [[ "$2" == development ]] || exit 1
+  printf 'development compiler\ndevelopment debugger\n'
+  ;;
+-Sy | -Su | -Rns) ;;
+-S) printf 'Mock installation complete.\n' ;;
+-Qqe) cat "$PARU_INSTALLED_FILE" ;;
+-Qdtq) exit 1 ;;
+*)
+  printf 'Unexpected mock paru invocation: %s\n' "$*" >&2
+  exit 1
+  ;;
+esac

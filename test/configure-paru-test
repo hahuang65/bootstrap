@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly REPOSITORY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=../configure
+source "$REPOSITORY_ROOT/configure"
+
+function setup_paru_test {
+  mkdir -p "$TEST_ROOT/bin"
+  cp "$REPOSITORY_ROOT/test/fixtures/paru" "$TEST_ROOT/bin/paru"
+  chmod +x "$TEST_ROOT/bin/paru"
+  export PATH="$TEST_ROOT/bin:$PATH"
+  export PARU_FILE="$TEST_ROOT/Parufile"
+  export PARU_SYSTEM_FILE="$TEST_ROOT/Parufile.system"
+  export PARU_LOG="$TEST_ROOT/paru.log"
+  export PARU_INSTALLED_FILE="$TEST_ROOT/installed"
+}
+
+function test_retains_repository_qualified_package (
+  TEST_ROOT="$(mktemp -d)"
+  trap 'rm -rf "$TEST_ROOT"' EXIT
+  setup_paru_test
+  printf 'extra/umbriel\n' >"$PARU_FILE"
+  printf 'umbriel\n' >"$PARU_INSTALLED_FILE"
+
+  sync_paru
+
+  grep -Fxq -- '-S --noconfirm --needed extra/umbriel' "$PARU_LOG"
+  if grep -q -- '^-Rns ' "$PARU_LOG"; then
+    printf 'Expected the declared repository-qualified package to be retained.\n' >&2
+    exit 1
+  fi
+)
+
+function test_retains_repository_qualified_system_package (
+  TEST_ROOT="$(mktemp -d)"
+  trap 'rm -rf "$TEST_ROOT"' EXIT
+  setup_paru_test
+  printf 'git\n' >"$PARU_FILE"
+  printf 'extra/umbriel\n' >"$PARU_SYSTEM_FILE"
+  printf 'git\numbriel\n' >"$PARU_INSTALLED_FILE"
+
+  sync_paru
+
+  grep -Fxq -- '-S --noconfirm --needed git' "$PARU_LOG"
+  if grep -q -- '^-Rns ' "$PARU_LOG"; then
+    printf 'Expected the repository-qualified system package to be retained.\n' >&2
+    exit 1
+  fi
+)
+
+function test_removes_only_undeclared_explicit_packages (
+  TEST_ROOT="$(mktemp -d)"
+  trap 'rm -rf "$TEST_ROOT"' EXIT
+  setup_paru_test
+  printf '# User packages\n\ngit\n' >"$PARU_FILE"
+  printf '# System packages\n\nbase\n' >"$PARU_SYSTEM_FILE"
+  printf 'git\nbase\nstale-package\n' >"$PARU_INSTALLED_FILE"
+
+  sync_paru
+
+  grep -Fxq -- '-S --noconfirm --needed git' "$PARU_LOG"
+  [[ $(grep -- '^-Rns ' "$PARU_LOG") == '-Rns --noconfirm stale-package' ]]
+)
+
+function test_retains_members_of_declared_package_group (
+  TEST_ROOT="$(mktemp -d)"
+  trap 'rm -rf "$TEST_ROOT"' EXIT
+  setup_paru_test
+  printf 'development\n' >"$PARU_FILE"
+  printf 'compiler\ndebugger\n' >"$PARU_INSTALLED_FILE"
+
+  sync_paru
+
+  grep -Fxq -- '-S --noconfirm --needed development compiler debugger' "$PARU_LOG"
+  if grep -q -- '^-Rns ' "$PARU_LOG"; then
+    printf 'Expected declared package group members to be retained.\n' >&2
+    exit 1
+  fi
+)
+
+test_retains_repository_qualified_package
+test_retains_repository_qualified_system_package
+test_removes_only_undeclared_explicit_packages
+test_retains_members_of_declared_package_group
+printf 'Bootstrap paru reconciliation tests passed.\n'
