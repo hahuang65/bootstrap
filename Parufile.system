@@ -82,6 +82,7 @@ hdparm
 hplip
 hwdetect
 hwinfo
+immurok
 inetutils
 iptables
 iptables-nft
@@ -163,6 +164,7 @@ qt6-multimedia-ffmpeg
 qtermwidget
 rebuild-detector
 reflector
+resvg
 rtkit
 rust
 s-nail
