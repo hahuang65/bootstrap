@@ -13,6 +13,9 @@ direnv
 discord
 duckdb
 exfatprogs
+extra/noctalia-greeter
+extra/umbriel
+extra/xdg-desktop-portal-umbriel
 fastfetch
 ferdium
 firefox
@@ -31,6 +34,7 @@ handy-bin
 herdr-bin
 httpie
 less
+luciole
 ly
 mako
 mddog-bin
@@ -39,6 +43,7 @@ mpv
 neovim
 netpala
 network-manager-applet
+noctalia
 obsidian-bin
 openscad
 pick
@@ -67,6 +72,7 @@ syncthing
 tailscale
 thunderbird
 tree-sitter-cli
+umbriel
 uutils-coreutils
 waybar
 wezterm-nightly-bin
