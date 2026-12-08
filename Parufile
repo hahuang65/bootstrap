@@ -22,7 +22,6 @@ firefox
 flyctl-bin
 foot
 fuse2
-fuzzel
 fzf
 git
 git-delta
@@ -36,7 +35,6 @@ httpie
 less
 luciole
 ly
-mako
 mddog-bin
 mise
 mpv
@@ -72,7 +70,6 @@ tailscale
 thunderbird
 tree-sitter-cli
 uutils-coreutils
-waybar
 wezterm-nightly-bin
 wget
 wiremix
