@@ -236,3 +236,5 @@ brew "tree"
 cask "immurok/tap/immurok"
 # Render Markdown in the terminal the way a browser shows it
 brew "qu8n/tap/mddog"
+# Easiest, most secure way to use WireGuard and 2FA
+brew "tailscale"
