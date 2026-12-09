@@ -23,6 +23,7 @@ github-cli
 glances
 glow
 gnome-keyring
+halloy
 handy-bin
 herdr-bin
 httpie
@@ -36,10 +37,10 @@ noctalia
 noctalia-greeter
 obsidian-bin
 openscad
-pi-coding-agent-bin
 pick
-plex-desktop
+pi-coding-agent-bin
 plexamp-appimage
+plex-desktop
 podman
 podman-compose
 podman-docker
