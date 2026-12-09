@@ -238,3 +238,5 @@ cask "immurok/tap/immurok"
 brew "qu8n/tap/mddog"
 # Easiest, most secure way to use WireGuard and 2FA
 brew "tailscale"
+# IRC client
+cask "halloy"
