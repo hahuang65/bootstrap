@@ -175,8 +175,6 @@ cask "bambu-studio"
 cask "betterdisplay"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# App to build and share containerised applications and microservices
-cask "docker-desktop"
 # Elasticsearch GUI
 cask "elasticvue"
 # Assign keys, and then decorate and label them
