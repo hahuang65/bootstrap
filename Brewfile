@@ -242,3 +242,5 @@ brew "tailscale"
 cask "halloy"
 # Platform keystore credential helper for Docker
 brew "docker-credential-helper"
+# Container runtime that runs Docker images in a Linux VM
+cask "kiri"
