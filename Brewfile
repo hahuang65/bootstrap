@@ -240,3 +240,5 @@ brew "qu8n/tap/mddog"
 brew "tailscale"
 # IRC client
 cask "halloy"
+# Platform keystore credential helper for Docker
+brew "docker-credential-helper"
