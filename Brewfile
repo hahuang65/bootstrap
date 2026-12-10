@@ -1,6 +1,9 @@
 tap "asmvik/formulae", trusted: true
 tap "mongodb/brew", trusted: true
 tap "tw93/tap", trusted: true
+tap "immurok/tap", trusted: true
+tap "qu8n/tap", trusted: true
+
 # Run your GitHub Actions locally
 brew "act"
 # Engine for large-scale data processing
@@ -162,7 +165,7 @@ brew "witr"
 # Copy terminal output to clipboard
 brew "yank"
 # High-performance, schema-free, document-oriented database
-brew "mongodb/brew/mongodb-community"
+brew "mongodb-community"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
@@ -219,7 +222,7 @@ npm "yarn"
 # Tiling window manager
 cask "omniwm"
 # Simple hotkey-daemon for macOS.
-brew "asmvik/formulae/skhd"
+brew "skhd"
 # API documentation browser and code snippet manager
 cask "dash"
 # Terminal-based AI coding assistant
@@ -229,9 +232,9 @@ cask "ladybird"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Bluetooth fingerprint authentication for screen unlock, sudo and PAM
-cask "immurok/tap/immurok"
+cask "immurok"
 # Render Markdown in the terminal the way a browser shows it
-brew "qu8n/tap/mddog"
+brew "mddog"
 # Easiest, most secure way to use WireGuard and 2FA
 brew "tailscale"
 # IRC client
