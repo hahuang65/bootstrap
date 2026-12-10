@@ -39,8 +39,6 @@ brew "curl"
 brew "curlie"
 # Load/unload environment variables based on $PWD
 brew "direnv"
-# Isolated development environments using Docker
-brew "docker-compose"
 # Command-line DNS Client for Humans
 brew "doggo"
 # Embeddable SQL OLAP Database Management System
