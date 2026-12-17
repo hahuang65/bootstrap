@@ -244,3 +244,5 @@ cask "halloy"
 brew "docker-credential-helper"
 # Container runtime that runs Docker images in a Linux VM
 cask "kiri"
+# Build, run, and govern agents across the software development lifecycle
+cask "sbx"
