@@ -1,4 +1,5 @@
 tap "asmvik/formulae", trusted: true
+tap "docker/tap", trusted: true
 tap "mongodb/brew", trusted: true
 tap "tw93/tap", trusted: true
 tap "immurok/tap", trusted: true
