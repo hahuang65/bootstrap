@@ -246,3 +246,5 @@ brew "docker-credential-helper"
 cask "kiri"
 # Build, run, and govern agents across the software development lifecycle
 cask "sbx"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
