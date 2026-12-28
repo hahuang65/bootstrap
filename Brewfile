@@ -248,3 +248,7 @@ cask "kiri"
 cask "sbx"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
+# Email client
+cask "flectar-mail"
+# Music player
+cask "tauon"
