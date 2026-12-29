@@ -250,3 +250,5 @@ cask "flectar-mail"
 cask "tauon"
 # Static checker for GitHub Actions workflow files
 cask "arbitre"
+# Review-first terminal diff viewer for agent-authored changesets
+brew "hunk"
