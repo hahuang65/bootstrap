@@ -216,11 +216,6 @@ cask "viscosity"
 cask "wezterm@nightly", postinstall: '"$HOME/.dotfiles/bootstrap/install-wezterm-icon"'
 # Video communication and virtual meeting platform
 cask "zoom"
-uv "mypy"
-uv "ruff"
-npm "fast-cli"
-npm "neovim"
-npm "yarn"
 # Tiling window manager
 cask "omniwm"
 # Simple hotkey-daemon for macOS.
@@ -253,3 +248,5 @@ cask "rex-app"
 cask "flectar-mail"
 # Music player
 cask "tauon"
+# Static checker for GitHub Actions workflow files
+cask "arbitre"
